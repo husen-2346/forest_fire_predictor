@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Fire Prediction System</title>
+    <meta name="description" content="AI-Powered Forest Fire Risk Analysis">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header text-center">
+            <h1>Forest Fire Prediction System</h1>
+            <p class="subtitle">AI-Powered Forest Fire Risk Analysis</p>
+        </header>
+
+        <div class="dashboard-grid">
+
+            <!-- Left Column: Inputs -->
+            <div class="panel input-panel glass-card">
+                <h2>Predict Fire Risk</h2>
+                <form id="prediction-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="temperature">Temperature (°C)</label>
+                            <input type="number" step="any" id="temperature" name="temperature" required min="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="rh">Relative Humidity (RH %)</label>
+                            <input type="number" step="any" id="rh" name="rh" required min="0" max="100">
+                        </div>
+                        <div class="input-group">
+                            <label for="ws">Wind Speed (km/h)</label>
+                            <input type="number" step="any" id="ws" name="ws" required min="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="rain">Rain (mm)</label>
+                            <input type="number" step="any" id="rain" name="rain" required min="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="ffmc">FFMC</label>
+                            <input type="number" step="any" id="ffmc" name="ffmc" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="dmc">DMC</label>
+                            <input type="number" step="any" id="dmc" name="dmc" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="dc">DC</label>
+                            <input type="number" step="any" id="dc" name="dc" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="isi">ISI</label>
+                            <input type="number" step="any" id="isi" name="isi" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn" id="predict-btn">
+                        <span>Predict Fire Risk</span>
+                        <div class="spinner" id="btn-spinner" style="display: none;"></div>
+                    </button>
+                    <div id="error-message" class="error-msg"></div>
+                </form>
+            </div>
+
+            <!-- Right Column: Results & Info -->
+            <div class="right-column">
+
+                <!-- Result Panel -->
+                <div class="panel result-panel glass-card" id="result-panel">
+                    <h2>Prediction Result</h2>
+
+                    <div class="result-placeholder" id="result-placeholder">
+                        <p>Submit the form to see the prediction</p>
+                    </div>
+
+                    <div class="result-content" id="result-content" style="display: none;">
+                        <h3 class="prediction-status" id="prediction-text">--</h3>
+
+                        <div class="metrics">
+                            <div class="metric-box">
+                                <span>Confidence</span>
+                                <h4 id="confidence-text">--%</h4>
+                            </div>
+                            <div class="metric-box">
+                                <span>Risk Level</span>
+                                <h4 id="risk-level-text" class="risk-badge">--</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-legend">
+                        <div class="legend-item"><span class="dot green"></span> Low Risk</div>
+                        <div class="legend-item"><span class="dot orange"></span> Medium Risk</div>
+                        <div class="legend-item"><span class="dot red"></span> High Risk</div>
+                    </div>
+                </div>
+
+                <!-- Feature Importance Panel -->
+                <div class="panel feature-panel glass-card">
+                    <h2>Model Feature Importance</h2>
+                    <p class="section-desc">Key environmental factors driving the Random Forest model.</p>
+                    <div id="chart-container" class="chart-container">
+                        <!-- Bars injected via JS -->
+                    </div>
+                </div>
+
+                <!-- History Panel -->
+                <div class="panel history-panel glass-card">
+                    <h2>Prediction History</h2>
+                    <ul class="history-list" id="history-list">
+                        <!-- History items injected via JS -->
+                        <li class="empty-history">No past predictions found.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

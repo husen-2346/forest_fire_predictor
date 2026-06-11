@@ -122,4 +122,8 @@ Endpoint to submit environmental conditions and receive a fire risk analysis.
 - **Forest Department Dashboard:** Add an admin panel to track historical incidents and dispatcher logic.
 
 ---
+<<<<<<< HEAD
 
+=======
+*Developed for AAT / MCA Mini-Project.*
+>>>>>>> a34c909 (initial commit)
